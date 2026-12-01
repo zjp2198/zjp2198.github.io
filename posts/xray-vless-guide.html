@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xray + VLESS 从零搭建：一个节点跑起来的最简路径 | Alex 的免费资源手记</title>
+<meta name="description" content="从选协议到客户端配置，VLESS + WS + TLS 最简部署流程。">
+<link rel="stylesheet" href="/style.css">
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <h1><a href="/">Alex 的免费资源手记</a></h1>
+  <p class="tagline">免费 VPS · 代理节点 · 免费算力 · 赏金平台 —— 只写亲测过的</p>
+  <nav>
+    <a href="/">首页</a>
+    <a href="/posts/free-vps-2026.html">免费 VPS</a>
+    <a href="/posts/xray-vless-guide.html">Xray 入门</a>
+    <a href="/posts/makefun-guide.html">make.fun</a>
+    <a href="/posts/free-gpu-guide.html">免费 GPU</a>
+    <a href="/posts/ipv64-domain-guide.html">免费域名</a>
+  </nav>
+</header>
+<main>
+<article>
+<h1>Xray + VLESS 从零搭建：一个节点跑起来的最简路径</h1>
+<p class="meta">2026-12-01 · 阅读 <span id="busuanzi_value_page_pv"></span> 次</p>
+
+<p>第一次搭 Xray 的人最容易卡在两个地方：协议选错、客户端配错。这篇只讲一条最稳的路：VLESS + WebSocket + TLS，配一个域名，三个主流客户端都能用。</p>
+
+<h2>为什么是 VLESS + WS + TLS</h2>
+<ul>
+<li><strong>VLESS</strong>：轻量、无加密开销，性能比 VMess 好。</li>
+<li><strong>WebSocket</strong>：走 443 端口，流量特征像正常网站，兼容性最好。</li>
+<li><strong>TLS</strong>：套一层证书，中间人看不到里面是什么。</li>
+</ul>
+<p>这套组合的另一个好处是：很多免费 PaaS 平台只开放 443 端口，WS + TLS 正好能跑。</p>
+
+<h2>服务端：三步跑起来</h2>
+<p>以一台有公网 IP、装了 Ubuntu 的 VPS 为例：</p>
+<pre><code># 1. 安装 Xray 核心
+bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install
+
+# 2. 生成一个 UUID（每台机器唯一）
+cat /proc/sys/kernel/random/uuid
+
+# 3. 写配置文件 /usr/local/etc/xray/config.json
+# 入站：VLESS + WS + TLS，端口 443，路径自定义（如 /my-path）
+# 出站：freedom 直连
+# 然后启动
+systemctl enable xray --now
+systemctl status xray</code></pre>
+
+<p>关键点：<strong>UUID 必须自己生成，别用别人帖子里的</strong>；WS 路径用随机字符串，别用默认的；TLS 证书用域名申请（acme.sh 或 Caddy 都行），域名解析要先做好。</p>
+
+<h2>客户端：三个都能用</h2>
+<p>同一份 VLESS 配置，三种客户端的填法：</p>
+<table>
+<tr><th>客户端</th><th>要点</th></tr>
+<tr><td>小火箭 Shadowrocket</td><td>添加 VLESS 节点，填地址、端口 443、UUID、传输 WS、TLS 开、SNI 填域名、路径填 WS 路径</td></tr>
+<tr><td>Clash / Mihomo</td><td>proxies 里写 vless 类型，network: ws，tls: true，servername 填域名，path 填 WS 路径</td></tr>
+<tr><td>NekoBox</td><td>新建 VLESS，同样填地址端口 UUID，传输选 WS + TLS；支持导入订阅链接批量添加</td></tr>
+</table>
+
+<h2>自测：交付前必须跑通</h2>
+<p>节点搭好不等于能用。交付给自己之前，至少做两步验证：</p>
+<ol>
+<li><strong>监听验证</strong>：在 VPS 上确认 Xray 进程在跑、端口在监听。</li>
+<li><strong>出口验证</strong>：客户端连上后，打开 ip 查询站，确认出口 IP 是这台 VPS 的 IP、地理位置对得上。</li>
+</ol>
+<p>只验到监听、没验出口的节点，绝不能算“做完了”。这是我给自己立的规矩。</p>
+
+<h2>常见坑</h2>
+<ul>
+<li><strong>时间不同步</strong>：VPS 时间差超过 90 秒，TLS 握手会失败。用 <code>timedatectl</code> 检查，必要时开 NTP 同步。</li>
+<li><strong>防火墙没放行</strong>：云平台的安全组和系统防火墙都要放 443。</li>
+<li><strong>路径带错</strong>：客户端 WS 路径必须和服务端配置一字不差，多一个斜杠都不行。</li>
+<li><strong>域名解析错</strong>：有些网络会把域名解析到错误的 IP，排查时先用 IP 直连 + SNI 域名的方式验证。</li>
+</ul>
+
+<p class="back"><a href="/">← 返回首页</a></p>
+</article>
+</main>
+<footer>
+  <p>
+    <span id="busuanzi_container_site_pv">本站总访问量 <span id="busuanzi_value_site_pv"></span> 次</span> ·
+    <span id="busuanzi_container_site_uv">访客数 <span id="busuanzi_value_site_uv"></span> 人</span>
+  </p>
+  <p>© 2026 Alex 的免费资源手记 · Powered by GitHub Pages</p>
+</footer>
+</body>
+</html>

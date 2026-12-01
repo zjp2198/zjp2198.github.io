@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>免费 GPU 算力领取指南：Kaggle、Colab、Hugging Face 全对比 | Alex 的免费资源手记</title>
+<meta name="description" content="三家免费 GPU 到底怎么领、额度多少、有什么坑。">
+<link rel="stylesheet" href="/style.css">
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <h1><a href="/">Alex 的免费资源手记</a></h1>
+  <p class="tagline">免费 VPS · 代理节点 · 免费算力 · 赏金平台 —— 只写亲测过的</p>
+  <nav>
+    <a href="/">首页</a>
+    <a href="/posts/free-vps-2026.html">免费 VPS</a>
+    <a href="/posts/xray-vless-guide.html">Xray 入门</a>
+    <a href="/posts/makefun-guide.html">make.fun</a>
+    <a href="/posts/free-gpu-guide.html">免费 GPU</a>
+    <a href="/posts/ipv64-domain-guide.html">免费域名</a>
+  </nav>
+</header>
+<main>
+<article>
+<h1>免费 GPU 算力领取指南：Kaggle、Colab、Hugging Face 全对比</h1>
+<p class="meta">2026-12-01 · 阅读 <span id="busuanzi_value_page_pv"></span> 次</p>
+
+<p>想白嫖 GPU 跑模型，三家最实在：Kaggle、Google Colab、Hugging Face。每一家我都注册跑过，下面是实测对比，先说结论：<strong>Colab 的 T4 最省事，Kaggle 要过手机验证，HF 每天只有 5 分钟</strong>。</p>
+
+<h2>Kaggle：每周 30 小时免费 GPU，但要手机验证</h2>
+<p>Kaggle 免费账号每周有 30 小时 GPU 额度（T4 x2）和 TPU 额度。注册本身不难，邮箱验证就行。但 GPU / TPU 的选项一开始是灰色的、选不中——要过手机验证才能解锁。手机验证这一步因人而异，有人一次过，有人反复失败。</p>
+<p>另外注意：Kaggle 现在有身份验证（Persona）流程，<strong>不建议做</strong>。如果手机验证过不去，这条线就先放着，别硬上。</p>
+
+<h2>Google Colab：最省事，T4 随开随用</h2>
+<p>Colab 免费版就能开 GPU，Tesla T4 实测可用，不用绑卡、不用验证身份。打开一个笔记本，把运行时改成 GPU，就能连上。免费版的限制主要是时长和排队：用久了会断、热门时段要排队，但对轻量实验完全够用。</p>
+<p>这是三家里上手最快的一家，新手建议先从 Colab 开始。</p>
+
+<h2>Hugging Face：每天 5 分钟 ZeroGPU</h2>
+<p>HF 的 ZeroGPU 免费额度是每天 5 分钟，默认半张卡 48GB 显存。额度看着小，但跑个小推理、测个 demo 够了。要注意两点：</p>
+<ul>
+<li>自建 ZeroGPU Space 要求账号满 30 天，新号只能先用别人的公开 Space。</li>
+<li>免费账号不能新建 CPU / Docker 计算型 Space，只能建静态 Space 和最多 2 个 ZeroGPU Gradio Space。</li>
+</ul>
+
+<h2>对比表</h2>
+<table>
+<tr><th></th><th>Kaggle</th><th>Colab</th><th>Hugging Face</th></tr>
+<tr><td>免费 GPU</td><td>T4 x2（每周 30h）</td><td>T4（免费版）</td><td>ZeroGPU（每天 5 分钟）</td></tr>
+<tr><td>要绑卡吗</td><td>不用</td><td>不用</td><td>不用</td></tr>
+<tr><td>最大卡点</td><td>手机验证解锁 GPU</td><td>用久会断、要排队</td><td>额度少、新号 30 天限制</td></tr>
+<tr><td>适合</td><td>每周固定跑任务</td><td>随手实验、学习</td><td>小推理、demo 演示</td></tr>
+</table>
+
+<h2>建议</h2>
+<p>三家都注册好，谁有空用谁。主力放 Colab，Kaggle 当周常补充，HF 用来跑小 demo。免费算力拼的是耐心和多线并行，别只押一家。</p>
+
+<p class="back"><a href="/">← 返回首页</a></p>
+</article>
+</main>
+<footer>
+  <p>
+    <span id="busuanzi_container_site_pv">本站总访问量 <span id="busuanzi_value_site_pv"></span> 次</span> ·
+    <span id="busuanzi_container_site_uv">访客数 <span id="busuanzi_value_site_uv"></span> 人</span>
+  </p>
+  <p>© 2026 Alex 的免费资源手记 · Powered by GitHub Pages</p>
+</footer>
+</body>
+</html>

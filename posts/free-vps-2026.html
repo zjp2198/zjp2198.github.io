@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 年长期免费 VPS 盘点：不绑卡、能长期用的都在这了 | Alex 的免费资源手记</title>
+<meta name="description" content="Cloady、Alwaysdata、FreeVPS.edu.rs、Oracle 免费层……把市面上能白嫖的 VPS 挨个过了一遍。">
+<link rel="stylesheet" href="/style.css">
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <h1><a href="/">Alex 的免费资源手记</a></h1>
+  <p class="tagline">免费 VPS · 代理节点 · 免费算力 · 赏金平台 —— 只写亲测过的</p>
+  <nav>
+    <a href="/">首页</a>
+    <a href="/posts/free-vps-2026.html">免费 VPS</a>
+    <a href="/posts/xray-vless-guide.html">Xray 入门</a>
+    <a href="/posts/makefun-guide.html">make.fun</a>
+    <a href="/posts/free-gpu-guide.html">免费 GPU</a>
+    <a href="/posts/ipv64-domain-guide.html">免费域名</a>
+  </nav>
+</header>
+<main>
+<article>
+<h1>2026 年长期免费 VPS 盘点：不绑卡、能长期用的都在这了</h1>
+<p class="meta">2026-12-01 · 阅读 <span id="busuanzi_value_page_pv"></span> 次</p>
+
+<p>免费 VPS 的坑比路还多：有的写着免费、注册要绑卡；有的免费七天、到期就收钱；有的条款里明文禁代理，跑起来第二天就封号。这篇把我 2026 年亲测过的几家过一遍，只说结论。</p>
+
+<h2>先说标准</h2>
+<p>我心里的长期免费 VPS 得同时满足四条：<strong>不绑卡、没有明确结束日期、不禁代理、能跑 Xray</strong>。四条全满足的，目前只有一家。</p>
+
+<h2>Cloady：唯一四项全符</h2>
+<p>Cloady 的免费档是 0.5 vCPU / 1GB 内存 / 5GB 磁盘，地区有美东、美西、德国三处是长期免费的。它的服务条款里没有代理禁令，这一点很关键——大部分免费平台都在条款里写了禁代理，只有它没写。</p>
+<p>缺点：配置小，0.5 核跑 Xray 够用但跑不了重活；一人一个免费档，多开账号有风险；日本、澳洲、印度是 1 个月试用，到期停机。</p>
+
+<h2>Alwaysdata：终身免费，但禁代理</h2>
+<p>Alwaysdata 免费档 1GB 磁盘 / 256MB 内存 / 0.25 CPU，终身免费、不绑卡。听起来很好，但条款明文禁代理和 24/7 常驻程序。实测速度也一般，0.25 核的容器跑 TLS 很吃力。结论：只能当随时可弃的临时节点，别当主力。</p>
+<p>另外注意：免费档 120 天不登录管理后台会自动暂停，记得每 60 天登录一次保活。</p>
+
+<h2>FreeVPS.edu.rs：有希望的新人，待验证</h2>
+<p>这家给的是 1 vCPU / 1GB 内存 / 20GB NVMe，端口 1Gbps，申请流程简单（不要卡、不要手机号）。它的 AUP 只禁“开放、未认证的代理”，私人带认证的节点字面不在禁列。但可信度还没核实——同品牌家族里出过假站，当前只当试验线，跑满一周无封号再评估。</p>
+
+<h2>Oracle 免费层：配置最好，但要绑卡</h2>
+<p>Oracle 的 Always Free 是永久免费里配置最豪横的，ARM 机型给到 4 核 24GB。但注册要绑卡、要短信验证，这一条就把很多人挡在门外。能过绑卡这关的，值得抢一台。</p>
+
+<h2>已经死掉 / 别碰的</h2>
+<table>
+<tr><th>平台</th><th>状态</th></tr>
+<tr><td>Sealos</td><td>只有 7 天试用，不适合长期</td></tr>
+<tr><td>Wispbyte 罗马尼亚</td><td>已停服</td></tr>
+<tr><td>Clever 悉尼</td><td>已被官方关停</td></tr>
+<tr><td>FreeVPS.edu.pl</td><td>假站，别提供真实信息</td></tr>
+<tr><td>Altare / serv00 / CloudCLI</td><td>条款明文禁代理</td></tr>
+</table>
+
+<h2>结论</h2>
+<p>想长期稳定，只盯 Cloady 的美东、美西、德国三地；想赌一把速度，等 FreeVPS.edu.rs 的验证结果；Alwaysdata 这类禁代理的只当临时备胎。免费的东西没有完美的，关键是别把鸡蛋放一个篮子里。</p>
+
+<blockquote>提醒：注册任何免费 VPS 之前，先读一遍它的 ToS / AUP，确认有没有代理禁令。被封号事小，丢了数据事大。</blockquote>
+
+<p class="back"><a href="/">← 返回首页</a></p>
+</article>
+</main>
+<footer>
+  <p>
+    <span id="busuanzi_container_site_pv">本站总访问量 <span id="busuanzi_value_site_pv"></span> 次</span> ·
+    <span id="busuanzi_container_site_uv">访客数 <span id="busuanzi_value_site_uv"></span> 人</span>
+  </p>
+  <p>© 2026 Alex 的免费资源手记 · Powered by GitHub Pages</p>
+</footer>
+</body>
+</html>
